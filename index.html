@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mina Emad | Software Engineer</title>
+<meta name="description" content="Mina Emad - Software Engineer. Java, C#, ASP.NET. Portfolio, projects and contact.">
+<style>
+  :root{
+    --bg:#050b1a; --bg2:#0a1630; --card:rgba(14,30,66,.55);
+    --blue:#2f7bff; --neon:#38d9ff; --text:#e6efff; --muted:#8fa6cf;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:radial-gradient(ellipse at 20% 0%,#0d2150 0%,var(--bg) 55%) fixed;
+    color:var(--text); line-height:1.6; overflow-x:hidden;
+  }
+  #net{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+  main,header,footer{position:relative;z-index:1}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+
+  nav{position:fixed;top:0;left:0;right:0;z-index:5;
+    backdrop-filter:blur(10px);background:rgba(5,11,26,.6);
+    border-bottom:1px solid rgba(56,217,255,.12)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+  nav b{letter-spacing:1px;color:var(--neon)}
+  nav ul{display:flex;gap:18px;list-style:none}
+  nav a{color:var(--muted);text-decoration:none;font-size:14px;transition:.2s}
+  nav a:hover{color:var(--neon)}
+
+  .hero{min-height:100vh;display:flex;align-items:center;text-align:center}
+  .hero .wrap{width:100%}
+  h1{font-size:clamp(40px,9vw,84px);line-height:1.05;font-weight:800;letter-spacing:-1px;
+    background:linear-gradient(90deg,#fff,var(--neon) 45%,var(--blue));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .role{margin-top:14px;font-size:clamp(18px,4vw,26px);color:var(--muted);min-height:1.6em}
+  .role span{color:var(--neon)}
+  .cursor{display:inline-block;width:2px;height:1em;background:var(--neon);
+    margin-left:3px;vertical-align:-3px;animation:blink 1s steps(2) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .cta{margin-top:34px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{padding:12px 26px;border-radius:12px;text-decoration:none;font-weight:600;font-size:15px;transition:.25s}
+  .btn.primary{background:linear-gradient(90deg,var(--blue),var(--neon));color:#04122b;
+    box-shadow:0 0 24px rgba(56,217,255,.35)}
+  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 0 36px rgba(56,217,255,.6)}
+  .btn.ghost{border:1px solid rgba(56,217,255,.4);color:var(--text)}
+  .btn.ghost:hover{background:rgba(56,217,255,.1);transform:translateY(-2px)}
+
+  section{padding:90px 0}
+  h2{font-size:30px;margin-bottom:34px}
+  h2::before{content:"// ";color:var(--neon);font-family:monospace}
+  .card{background:var(--card);border:1px solid rgba(56,217,255,.15);border-radius:18px;
+    padding:26px;backdrop-filter:blur(8px);transition:.3s}
+  .card:hover{border-color:rgba(56,217,255,.5);transform:translateY(-4px);
+    box-shadow:0 10px 40px rgba(47,123,255,.2)}
+  .about p{font-size:17px;color:#cfdcf5}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{padding:9px 16px;border-radius:10px;font-size:14px;font-family:monospace;
+    background:rgba(47,123,255,.12);border:1px solid rgba(47,123,255,.35);color:var(--neon);transition:.2s}
+  .chip:hover{background:rgba(56,217,255,.18);transform:translateY(-2px)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+  .card h3{font-size:19px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:15px}
+  .stack{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+  .stack span{font-size:12px;padding:4px 10px;border-radius:6px;background:rgba(56,217,255,.08);
+    color:var(--neon);font-family:monospace}
+
+  .contact{text-align:center}
+  .mail{display:inline-block;margin:6px 0 26px;font-size:clamp(18px,4.5vw,26px);
+    color:var(--neon);text-decoration:none;word-break:break-all}
+  .mail:hover{text-decoration:underline}
+  .socials{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  footer{text-align:center;padding:30px 20px 40px;color:var(--muted);font-size:13px}
+
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+  .reveal.show{opacity:1;transform:none}
+  @media(max-width:560px){nav ul{gap:12px}nav a{font-size:13px}section{padding:70px 0}}
+</style>
+</head>
+<body>
+<canvas id="net"></canvas>
+
+<nav>
+  <div class="wrap">
+    <b>&lt;ME/&gt;</b>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Mina Emad</h1>
+    <div class="role"><span id="typed"></span><i class="cursor"></i></div>
+    <div class="cta">
+      <a class="btn primary" href="#contact">Get in touch</a>
+      <a class="btn ghost" href="#projects">View projects</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="about" class="reveal">
+    <div class="wrap">
+      <h2>About</h2>
+      <div class="card about">
+        <p>I build web applications and design the databases behind them.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="reveal">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <div class="chips">
+        <span class="chip">Java</span>
+        <span class="chip">C#</span>
+        <span class="chip">ASP.NET</span>
+        <span class="chip">Database Design (ERD)</span>
+        <span class="chip">HTML / CSS</span>
+        <span class="chip">Bootstrap</span>
+        <span class="chip">Python (Fundamentals)</span>
+        <span class="chip">ICDL Certificate</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="reveal">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Construction Project Management System</h3>
+          <p>A complete web application for managing construction projects in one connected system: companies, projects, contracts, BOQ, procurement, QA/QC and HSE.</p>
+          <div class="stack"><span>ERD</span><span>Database Design</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="reveal contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <a class="mail" href="mailto:mena2005.2020@gmail.com">mena2005.2020@gmail.com</a>
+      <div class="socials">
+        <a class="btn ghost" href="https://www.linkedin.com/in/mina-emad-4a2728407" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn ghost" href="https://www.facebook.com/share/1d6v2Zq2sq/" target="_blank" rel="noopener">Facebook</a>
+        <a class="btn ghost" href="https://www.instagram.com/minaemad045" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© 2027 Mina Emad. All rights reserved.</footer>
+
+<script>
+  const full = 'Software Engineer';
+  let c = 0;
+  const el = document.getElementById('typed');
+  const cur = document.querySelector('.cursor');
+  (function tick(){
+    c++;
+    el.textContent = full.slice(0, c);
+    if(c < full.length){ setTimeout(tick, 85); }
+    else { cur.style.display = 'none'; }
+  })();
+
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); }
+  }), {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(x => io.observe(x));
+
+  const cv = document.getElementById('net'), ctx = cv.getContext('2d');
+  let W, H, pts = [], mouse = {x:null, y:null};
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  function resize(){
+    W = innerWidth; H = innerHeight;
+    cv.width = W * DPR; cv.height = H * DPR;
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    const n = Math.min(110, Math.floor(W * H / 14000));
+    pts = Array.from({length:n}, () => ({
+      x:Math.random()*W, y:Math.random()*H,
+      vx:(Math.random()-.5)*.5, vy:(Math.random()-.5)*.5
+    }));
+  }
+  addEventListener('resize', resize);
+  addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+  addEventListener('pointerleave', () => { mouse.x = mouse.y = null; });
+  addEventListener('touchend', () => { mouse.x = mouse.y = null; });
+  const LINK = 130, MLINK = 170;
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    for(const p of pts){
+      p.x += p.vx; p.y += p.vy;
+      if(p.x<0||p.x>W) p.vx *= -1;
+      if(p.y<0||p.y>H) p.vy *= -1;
+      ctx.beginPath(); ctx.arc(p.x,p.y,1.8,0,6.283);
+      ctx.fillStyle = 'rgba(56,217,255,.8)'; ctx.fill();
+    }
+    for(let i=0;i<pts.length;i++){
+      for(let j=i+1;j<pts.length;j++){
+        const dx = pts[i].x-pts[j].x, dy = pts[i].y-pts[j].y, d = Math.hypot(dx,dy);
+        if(d < LINK){
+          ctx.strokeStyle = `rgba(47,123,255,${(1-d/LINK)*.55})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(pts[i].x,pts[i].y); ctx.lineTo(pts[j].x,pts[j].y); ctx.stroke();
+        }
+      }
+      if(mouse.x !== null){
+        const dx = pts[i].x-mouse.x, dy = pts[i].y-mouse.y, d = Math.hypot(dx,dy);
+        if(d < MLINK){
+          ctx.strokeStyle = `rgba(56,217,255,${(1-d/MLINK)*.9})`;
+          ctx.beginPath(); ctx.moveTo(pts[i].x,pts[i].y); ctx.lineTo(mouse.x,mouse.y); ctx.stroke();
+          pts[i].x += dx * .0025; pts[i].y += dy * .0025;
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  resize(); draw();
+</script>
+</body>
+</html>
